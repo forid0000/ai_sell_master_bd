@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1009247560253",
+    "project_id": "sell-master-bd",
+    "storage_bucket": "sell-master-bd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1009247560253:android:539520e9659e9235a34054",
+        "android_client_info": {
+          "package_name": "com.example.sell_master_bd"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1009247560253-el938sllebiv1lnfkg6bigcm10gtjkd7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.sell_master_bd",
+            "certificate_hash": ["7D:E2:0D:E6:13:0D:08:AB:17:75:8E:57:DB:02:19:47:3B:3F:3D:9E"]
+          }
+        },
+        {
+          "client_id": "1009247560253-feh889olavu69h0dvmu9ks2ki626ll4j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAVUvACFGNh6JaGWWHBZuJskATe8OS9HkM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1009247560253-feh889olavu69h0dvmu9ks2ki626ll4j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
