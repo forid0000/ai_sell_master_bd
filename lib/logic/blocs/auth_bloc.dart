@@ -170,12 +170,30 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final phone = BdAppsService.normalizePhone(event.phone);
     emit(AuthLoading());
     try {
-      // The user wants a strict Phone -> OTP flow.
-      // We will skip the pre-check and go straight to SendOTP.
-      // This ensures OTP is ALWAYS requested for every login attempt.
-      add(SendOTP(phone));
+      // 1. Check if the user is already subscribed
+      final check = await _bdapps.checkSubscription(phone);
+
+      if (check.isActive) {
+        // User is already REGISTERED or INITIAL CHARGING PENDING.
+        // Save session and go straight to Dashboard.
+        await _session.saveSession(
+          phone: phone,
+          subscriptionStatus: check.subscriptionStatus,
+          subscriberId: check.subscriberId,
+        );
+        final user = UserModel(
+          id: 'bdapps_$phone',
+          phone: phone,
+          subscriptionStatus: SubscriptionStatus.active,
+        );
+        emit(Authenticated(user, subscriptionStatus: check.subscriptionStatus));
+      } else {
+        // User is NOT active (New user or Unregistered).
+        // Proceed to Send OTP flow.
+        add(SendOTP(phone));
+      }
     } catch (e) {
-      emit(AuthError('Unable to start authentication. Please try again.'));
+      emit(AuthError('Unable to check subscription. Please try again.'));
     }
   }
 

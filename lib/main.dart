@@ -21,13 +21,11 @@ Future<void> main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // Initialize Database Schema
+  // Initialize Database Schema in the background to avoid blocking initial UI
   final db = DatabaseService();
-  try {
-    await db.initializeSchema(schemaSql);
-  } catch (e) {
+  db.initializeSchema(schemaSql).catchError((e) {
     debugPrint("Database init error: $e");
-  }
+  });
 
   runApp(const MyApp());
 }
@@ -76,15 +74,22 @@ class _AuthWrapperState extends State<AuthWrapper> {
   Widget build(BuildContext context) {
     return BlocBuilder<AuthBloc, AuthState>(
       buildWhen: (prev, curr) {
-        // Only rebuild the main layout for "stable" state shifts.
-        // Ephemeral states like OTPSent, AuthError, or AuthLoading (while already
-        // on an auth screen) should NOT trigger a top-level route reset.
-        // This ensures the current screen (Login or Subscription) stays mounted
-        // so its internal listeners can handle the navigation to OTPScreen.
-        return curr is Authenticated ||
+        // Rebuild for stable destination states.
+        if (curr is Authenticated ||
             curr is SubscriptionRequired ||
             curr is Unauthenticated ||
-            curr is AuthInitial;
+            curr is AuthInitial ||
+            curr is OTPSent ||
+            curr is AuthError) {
+          return true;
+        }
+        // Only rebuild for loading if we are coming from initial boot state.
+        // This prevents the full-screen splash from covering the login UI
+        // when the user performs an action (like clicking Continue).
+        if (curr is AuthLoading) {
+          return prev is AuthInitial || prev is AuthLoading;
+        }
+        return false;
       },
       builder: (context, state) {
         if (state is Authenticated) {
@@ -93,11 +98,12 @@ class _AuthWrapperState extends State<AuthWrapper> {
         if (state is SubscriptionRequired) {
           return SubscriptionVerifyScreen(prefillPhone: state.phone);
         }
-        if (state is AuthInitial) {
+        if (state is AuthInitial || state is AuthLoading) {
           return const _SplashScreen();
         }
-        // Unauthenticated or catch-all (including transitionary states
-        // like AuthLoading if we haven't reached a stable state yet).
+        // Unauthenticated, OTPSent, AuthError, or catch-all.
+        // Note: OTPSent/AuthError are handled by listeners inside NumberVerifyScreen
+        // but we return NumberVerifyScreen as the base layout.
         return const NumberVerifyScreen();
       },
     );

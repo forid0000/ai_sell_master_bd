@@ -1,0 +1,22 @@
+# Task: Fix Phone Validation and Add Subscription Management
+
+- [/] Researching Phone Number Validation and Auth Flow
+    - [x] Identified "Invalid mobile number format" source in backend PHP
+    - [x] Found mismatch in normalization between Dart and PHP
+    - [x] Identified broken regex in `SubscriptionVerifyScreen`
+- [ ] Implement Phone Normalization Fixes
+    - [ ] Update `BdAppsService.normalizePhone` in Dart
+    - [ ] Update `NumberVerifyScreen` logic and regex
+    - [ ] Update `SubscriptionVerifyScreen` logic and regex
+    - [ ] Update `OTPVerifyScreen` display logic
+- [ ] Update Backend PHP Scripts
+    - [ ] Update `check_subscription.php` normalization
+    - [ ] Update `send_otp.php` normalization
+    - [ ] Update `verify_otp.php` normalization
+    - [ ] Update `unsubscribe.php` normalization
+- [ ] Implement Unsubscribe Feature
+    - [ ] Add Unsubscribe tile to `ProfileScreen`
+    - [ ] Add confirmation dialog and call `AuthBloc.Unsubscribe`
+- [ ] Verification
+    - [ ] Run updated unit tests for `normalizePhone`
+    - [ ] Manual verification of UI flow using adb
