@@ -2,22 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../logic/blocs/auth_bloc.dart';
+import '../../../../logic/blocs/auth_bloc.dart';
 
-class OTPScreen extends StatefulWidget {
+class OTPVerifyScreen extends StatefulWidget {
   final String phone;
   final String referenceNo;
-  const OTPScreen({
+  const OTPVerifyScreen({
     super.key,
     required this.phone,
     required this.referenceNo,
   });
 
   @override
-  State<OTPScreen> createState() => _OTPScreenState();
+  State<OTPVerifyScreen> createState() => _OTPVerifyScreenState();
 }
 
-class _OTPScreenState extends State<OTPScreen> {
+class _OTPVerifyScreenState extends State<OTPVerifyScreen> {
   final _otpController = TextEditingController();
 
   @override

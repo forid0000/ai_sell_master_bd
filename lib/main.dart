@@ -6,9 +6,9 @@ import "package:flutter_dotenv/flutter_dotenv.dart";
 import 'core/theme/app_theme.dart';
 import 'firebase_options.dart';
 import 'logic/blocs/auth_bloc.dart';
-import 'presentation/screens/auth/login_screen.dart';
+import 'presentation/screens/auth/login/number_verify.dart';
 import 'presentation/screens/dashboard/main_navigation.dart';
-import 'presentation/screens/subscription/subscription_screen.dart';
+import 'presentation/screens/auth/login/subscription_verify.dart';
 import 'data/services/database_service.dart';
 import 'data/services/schema.sql.dart';
 import 'logic/blocs/product_bloc.dart';
@@ -91,14 +91,14 @@ class _AuthWrapperState extends State<AuthWrapper> {
           return const MainNavigation();
         }
         if (state is SubscriptionRequired) {
-          return SubscriptionScreen(prefillPhone: state.phone);
+          return SubscriptionVerifyScreen(prefillPhone: state.phone);
         }
         if (state is AuthInitial) {
           return const _SplashScreen();
         }
         // Unauthenticated or catch-all (including transitionary states
         // like AuthLoading if we haven't reached a stable state yet).
-        return const LoginScreen();
+        return const NumberVerifyScreen();
       },
     );
   }

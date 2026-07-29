@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../logic/blocs/auth_bloc.dart';
 import '../../data/models/user_model.dart';
-import '../screens/subscription/subscription_screen.dart';
+import '../screens/auth/login/subscription_verify.dart';
 
 class SubscriptionGuard extends StatelessWidget {
   final Widget child;
@@ -68,7 +68,7 @@ class SubscriptionGuard extends StatelessWidget {
                 Navigator.pop(context);
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const SubscriptionScreen()),
+                  MaterialPageRoute(builder: (context) => const SubscriptionVerifyScreen()),
                 );
               },
               style: ElevatedButton.styleFrom(

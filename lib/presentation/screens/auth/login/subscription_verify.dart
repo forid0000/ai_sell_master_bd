@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../data/services/bdapps_service.dart';
-import '../../../logic/blocs/auth_bloc.dart';
-import '../auth/otp_screen.dart';
+import '../../../../data/services/bdapps_service.dart';
+import '../../../../logic/blocs/auth_bloc.dart';
+import 'otp_verify.dart';
 
 /// Fallback screen reached when the user is not subscribed yet. The actual
 /// BDApps 2.78 BDT flow is initiated from here by re-using the same login
 /// pipeline (check → send OTP if needed).
-class SubscriptionScreen extends StatefulWidget {
+class SubscriptionVerifyScreen extends StatefulWidget {
   final String? prefillPhone;
-  const SubscriptionScreen({super.key, this.prefillPhone});
+  const SubscriptionVerifyScreen({super.key, this.prefillPhone});
 
   @override
-  State<SubscriptionScreen> createState() => _SubscriptionScreenState();
+  State<SubscriptionVerifyScreen> createState() => _SubscriptionVerifyScreenState();
 }
 
-class _SubscriptionScreenState extends State<SubscriptionScreen> {
+class _SubscriptionVerifyScreenState extends State<SubscriptionVerifyScreen> {
   final _phoneController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
@@ -57,7 +57,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => OTPScreen(
+                builder: (context) => OTPVerifyScreen(
                   phone: state.phone,
                   referenceNo: state.referenceNo,
                 ),
@@ -166,7 +166,7 @@ class SubscriptionGate {
     return Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => SubscriptionScreen(prefillPhone: phone),
+        builder: (_) => SubscriptionVerifyScreen(prefillPhone: phone),
       ),
     );
   }

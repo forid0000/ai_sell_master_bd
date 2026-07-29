@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../data/services/bdapps_service.dart';
-import '../../../logic/blocs/auth_bloc.dart';
-import 'otp_screen.dart';
+import '../../../../data/services/bdapps_service.dart';
+import '../../../../logic/blocs/auth_bloc.dart';
+import 'otp_verify.dart';
 
-class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+class NumberVerifyScreen extends StatefulWidget {
+  const NumberVerifyScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  State<NumberVerifyScreen> createState() => _NumberVerifyScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _NumberVerifyScreenState extends State<NumberVerifyScreen> {
   final _phoneController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
@@ -58,7 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => OTPScreen(
+                builder: (context) => OTPVerifyScreen(
                   phone: state.phone,
                   referenceNo: state.referenceNo,
                 ),

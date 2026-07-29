@@ -12,7 +12,7 @@ import '../ai/ai_sales_report_screen.dart';
 import '../ai/ai_chat_assistant_screen.dart';
 import '../expense/expense_screen.dart';
 import '../ai/ai_voice_assistant_screen.dart';
-import '../subscription/subscription_screen.dart';
+import '../auth/login/subscription_verify.dart';
 import '../team/team_screen.dart';
 import '../orders/order_list_screen.dart';
 import '../../../logic/blocs/auth_bloc.dart';
@@ -356,7 +356,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       {'name': 'AI Chat', 'icon': Icons.smart_toy, 'color': Colors.pink, 'screen': const AiChatAssistantScreen()},
       {'name': 'AI Voice', 'icon': Icons.mic, 'color': Colors.cyan, 'screen': const AiVoiceAssistantScreen()},
       {'name': 'Team', 'icon': Icons.group, 'color': Colors.brown, 'screen': const TeamScreen()},
-      {'name': 'Subscription', 'icon': Icons.stars, 'color': Colors.amber, 'screen': const SubscriptionScreen()},
+      {'name': 'Subscription', 'icon': Icons.stars, 'color': Colors.amber, 'screen': const SubscriptionVerifyScreen()},
     ];
 
     return GridView.builder(
