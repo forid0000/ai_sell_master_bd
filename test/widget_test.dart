@@ -59,7 +59,7 @@ void main() {
     });
 
     test('88 prefix (12 digits) is stripped back to 0', () {
-      expect(BdAppsService.normalizePhone('8801812345678'),
+      expect(BdAppsService.normalizePhone('881812345678'),
           '01812345678');
     });
 

@@ -23,16 +23,7 @@ class _NumberVerifyScreenState extends State<NumberVerifyScreen> {
   }
 
   String _cleanAndNormalize(String raw) {
-    String digitsOnly = raw.replaceAll(RegExp(r'\D'), '');
-    if (digitsOnly.startsWith('880') && digitsOnly.length == 13) {
-      digitsOnly = digitsOnly.substring(2);
-    } else if (digitsOnly.startsWith('0880') && digitsOnly.length == 14) {
-      digitsOnly = digitsOnly.substring(3);
-    }
-    if (digitsOnly.length == 10 && digitsOnly.startsWith('1')) {
-      digitsOnly = '0$digitsOnly';
-    }
-    return BdAppsService.normalizePhone(digitsOnly);
+    return BdAppsService.normalizePhone(raw);
   }
 
   void _submit() {
@@ -40,7 +31,7 @@ class _NumberVerifyScreenState extends State<NumberVerifyScreen> {
     final raw = _phoneController.text.trim();
     final normalized = _cleanAndNormalize(raw);
 
-    if (!RegExp(r'^tel:8801[3-9][0-9]{8}$').hasMatch(normalized)) {
+    if (!RegExp(r'^01[3-9][0-9]{8}$').hasMatch(normalized)) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please enter a valid 11-digit Bangladeshi number.')),
       );

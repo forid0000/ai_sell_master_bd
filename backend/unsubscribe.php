@@ -65,12 +65,22 @@ if ($rawMobile === '') {
 }
 
 $digits = preg_replace('/\D+/', '', $rawMobile);
-if (strlen($digits) === 13 && substr($digits, 0, 2) === '88') {
-    $digits = substr($digits, 2);
+
+// Accept 018xxxxxxxx, 88018xxxxxxxx, or 8818xxxxxxxx and normalize to 018xxxxxxxx
+if (strpos($digits, '880') === 0 && strlen($digits) === 13) {
+    $digits = '0' . substr($digits, 3);
+} elseif (strpos($digits, '88') === 0 && strlen($digits) === 12) {
+    $digits = '0' . substr($digits, 2);
+} elseif (strlen($digits) === 10 && preg_match('/^(13|14|15|16|17|18|19)/', $digits)) {
+    $digits = '0' . $digits;
 }
 
-if (strlen($digits) !== 11 || $digits[0] !== '0') {
-    echo json_encode(['error' => 'Invalid mobile format']);
+if (!preg_match('/^01[3-9][0-9]{8}$/', $digits)) {
+    echo json_encode([
+        'success' => false,
+        'error' => 'Invalid mobile number format',
+        'providedNumber' => $rawMobile
+    ]);
     exit;
 }
 

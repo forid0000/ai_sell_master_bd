@@ -29,7 +29,13 @@ class ProfileScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.stars, color: Colors.amber),
             title: const Text('My Subscription'),
-            onTap: () {},
+            subtitle: const Text('Manage your subscription status'),
+            onTap: () {
+              final state = context.read<AuthBloc>().state;
+              if (state is Authenticated) {
+                _showSubscriptionDetails(context, state.user.phone);
+              }
+            },
           ),
           ListTile(
             leading: const Icon(Icons.settings),
@@ -45,6 +51,73 @@ class ProfileScreen extends StatelessWidget {
             leading: const Icon(Icons.logout, color: Colors.red),
             title: const Text('Logout', style: TextStyle(color: Colors.red)),
             onTap: () => context.read<AuthBloc>().add(Logout()),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showSubscriptionDetails(BuildContext context, String phone) {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'Subscription Details',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 16),
+                Text('Phone: $phone'),
+                const Text('Status: Active'),
+                const SizedBox(height: 24),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                    _confirmUnsubscribe(context, phone);
+                  },
+                  style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+                  child: const Text('Unsubscribe', style: TextStyle(color: Colors.white)),
+                ),
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Close'),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _confirmUnsubscribe(BuildContext context, String phone) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Unsubscribe?'),
+        content: const Text(
+            'Are you sure you want to unsubscribe from AI Sell Master BD? You will lose access to premium features.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              context.read<AuthBloc>().add(Unsubscribe(phone));
+            },
+            child: const Text('Yes, Unsubscribe', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),

@@ -29,7 +29,7 @@ if (strpos($digits, '880') === 0 && strlen($digits) === 13) {
     $digits = '0' . substr($digits, 3);
 } elseif (strpos($digits, '88') === 0 && strlen($digits) === 12) {
     $digits = '0' . substr($digits, 2);
-} elseif (strpos($digits, '1') === 0 && strlen($digits) === 10) {
+} elseif (strlen($digits) === 10 && preg_match('/^(13|14|15|16|17|18|19)/', $digits)) {
     $digits = '0' . $digits;
 }
 

@@ -103,7 +103,7 @@ class _OTPVerifyScreenState extends State<OTPVerifyScreen> {
               children: [
                 const SizedBox(height: 24),
                 Text(
-                  'Enter the OTP sent to\n${widget.phone.replaceAll('tel:880', '0')}',
+                  'Enter the OTP sent to\n${widget.phone}',
                   textAlign: TextAlign.center,
                   style: const TextStyle(fontSize: 16),
                 ),

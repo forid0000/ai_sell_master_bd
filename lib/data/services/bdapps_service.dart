@@ -37,18 +37,17 @@ class BdAppsService {
         normalized == 'INITIAL CHARGING PENDING';
   }
 
-  /// Normalize a Bangladeshi mobile number to tel:8801XXXXXXXXX form.
+  /// Normalize a Bangladeshi mobile number to 11-digit form: 01XXXXXXXXX.
   static String normalizePhone(String raw) {
     String digits = raw.replaceAll(RegExp(r'\D+'), '');
     if (digits.startsWith('880') && digits.length == 13) {
-      digits = digits.substring(3);
-    } else if (digits.startsWith('0') && digits.length == 11) {
-      digits = digits.substring(1);
+      digits = '0' + digits.substring(3);
+    } else if (digits.startsWith('88') && digits.length == 12) {
+      digits = '0' + digits.substring(2);
+    } else if (digits.length == 10 && digits.startsWith('1')) {
+      digits = '0' + digits;
     }
 
-    if (RegExp(r'^1[3-9][0-9]{8}$').hasMatch(digits)) {
-      return 'tel:880$digits';
-    }
     return digits;
   }
 
